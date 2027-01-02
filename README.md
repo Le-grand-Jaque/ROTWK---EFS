@@ -1,5 +1,15 @@
 # Echoes of the First Song
 
+## Installer la dernière version sur Windows
+
+**[Télécharger EFS-Windows.zip](https://github.com/Le-grand-Jaque/ROTWK-EFS/releases/latest/download/EFS-Windows.zip)** · [Versions et sommes SHA-256](https://github.com/Le-grand-Jaque/ROTWK-EFS/releases)
+
+Prépare une copie de ROTWK avec base Dagor compatible et [Node.js 22 ou supérieur](https://nodejs.org/). Ferme le jeu, extrais le ZIP puis double-clique sur **Installer-EFS.cmd** et sélectionne le dossier mod. Le français est facultatif. Pour annuler, utilise **Restaurer-EFS.cmd**. [Notice complète](distribution/LIRE-MOI.md).
+
+Le kit reconstruit localement les fichiers nécessaires. Aucun jeu de base inclus. Les archives « Source code » de GitHub sont destinées au développement.
+
+[Instructions pour Claude](CLAUDE.md) · [Validation et publication des versions](distribution/README.md)
+
 **[Tu rejoins l’équipe ? Commence par le tutoriel des développeurs](Tuto-developpeurs-EFS.md)**
 
 De l’installation de GitHub Desktop à ta première demande de relecture, avec un guide de dépannage.
@@ -34,4 +44,4 @@ node synchronisation/delta.mjs work/_____efs_menu.big live/mod/_____efs_menu.big
 
 Conserver silver4.cjs comme référence Mithril. Le correctif refuse de remplacer un résultat existant. L’ancien générateur test5.cjs reste disponible pour la version précédente.
 
-Pour reconstruire la traduction avec les ressources locales compatibles et le correctif français installé au même emplacement que sur le PC de développement, lancer **node work/efs-localize.cjs**. Le résultat est dans outputs/Textes-EFS/french.big. Les fichiers de langue et archives du jeu restent locaux.
+Pour reconstruire la traduction, définir **EFS_FRENCH_PATCH** avec le chemin absolu de frenchpatch201.big et **EFS_MOD** avec le chemin du dossier mod. Lancer **node work/efs-localize.cjs**. Le résultat est dans outputs/Textes-EFS/french.big. Les fichiers de langue et archives du jeu restent locaux.

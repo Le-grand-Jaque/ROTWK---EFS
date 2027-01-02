@@ -24,3 +24,7 @@ La tâche du premier poste vérifie les huit fichiers toutes les trois minutes. 
 - **Menu** — suivre le [README](README.md) dans une copie isolée disposant des archives compatibles. Reconstruire la référence, appliquer le correctif vers un nouveau fichier et comparer les empreintes SHA-256 avec Get-FileHash. Un changement de référence nécessite le même générateur, le bon correctif et les mêmes contrôles sur chaque poste. Éviter les écrasements dans work.
 - **Traduction** — vérifier les chemins locaux avant de lancer le générateur. Contrôler le fichier français produit et le rapport des entrées absentes. Ne pas publier outputs.
 - **Synchronisation** — tester sur des copies isolées et un dépôt de test sans accès au dépôt réel. Vérifier deux modifications distinctes, un conflit, la restauration et un deuxième passage sans doublon. Ne jamais utiliser main comme terrain de test.
+
+## Distribution
+
+[Le kit Windows](distribution/README.md) est produit séparément de la synchronisation. Il reconstruit les archives du menu et du titre à partir de la base locale et des fichiers EFS. Le générateur de langue utilise EFS_FRENCH_PATCH pour le chemin absolu du correctif français. Les sorties et sauvegardes restent chez le joueur. Le workflow de publication ne lit aucun dossier du jeu.

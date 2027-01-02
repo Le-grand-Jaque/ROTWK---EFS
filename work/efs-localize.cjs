@@ -1,5 +1,5 @@
 const fs=require('fs'),{big}=require('./efs.cjs'),assert=require('assert')
-const base=Object.values(big('../../../../../../RotWK/lang/frenchpatch201.big'))[0]
+const base=Object.values(big(process.env.EFS_FRENCH_PATCH || '../../../../../../RotWK/lang/frenchpatch201.big'))[0]
 const dir='outputs/Textes-EFS/';fs.mkdirSync(dir,{recursive:true})
 const lower=s=>s.toLowerCase(),read=(buf)=>{
  let i=24,m=new Map(),num=()=>{let x=buf.readUInt32LE(i);i+=4;return x},take=n=>{let r=buf.subarray(i,i+n);i+=n;return r}

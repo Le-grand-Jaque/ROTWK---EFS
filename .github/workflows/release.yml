@@ -1,0 +1,40 @@
+name: Publier EFS
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: efs-release-${{ github.ref }}
+jobs:
+  publier:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Vérifier le tag et son intégration sur main
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+      - name: Contrôler et préparer le ZIP Windows
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          for f in work/*.cjs distribution/*.mjs synchronisation/delta.mjs; do node --check "$f"; done
+          python3 distribution/package.py "$TAG"
+          cd outputs/release
+          sha256sum --check SHA256SUMS.txt
+      - name: Publier les deux fichiers vérifiés
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sed -i "s/VERSION_TAG/$TAG/g" distribution/NOTES.md
+          gh release create "$TAG" --verify-tag --title "Echoes of the First Song $TAG" --notes-file distribution/NOTES.md --draft outputs/release/EFS-Windows.zip outputs/release/SHA256SUMS.txt
+          gh release edit "$TAG" --draft=false --latest

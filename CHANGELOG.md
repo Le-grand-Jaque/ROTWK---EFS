@@ -4,6 +4,8 @@ Entrées les plus récentes en premier. Inscrire les résultats vérifiés et le
 
 ## 2027-01-02
 
+- **Distribution Windows v0.1.0** — Menu Mithril, titre Retour de Morgoth, démarrage EFS et option française. Quatre fichiers reconstruits à l’identique sur une copie locale. Installation sans français, réinstallation, refus de base absente et restauration vérifiés. Essai en jeu sur le second poste à confirmer. Ajout du guide Claude et de la publication sur tag.
+
 - **Accueil des développeurs** — Ajout du [tutoriel](Tuto-developpeurs-EFS.md) en tête du README. Liens vers les fichiers du dépôt vérifiés.
 
 - **Travail à deux** — Ajout des consignes IA, du suivi partagé et des contrôles de session. Le script vérifie Git et la syntaxe JavaScript. Les tests fonctionnels du jeu restent distincts.

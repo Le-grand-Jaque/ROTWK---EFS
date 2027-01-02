@@ -4,12 +4,14 @@ Consulter aussi le [tableau privé](https://github.com/users/Le-grand-Jaque/proj
 
 ## À confirmer avec Nicolas
 
+- [ ] Tester le ZIP Windows sur une copie non synchronisée du deuxième poste et vérifier en jeu le menu, le chargement et la langue.
+
 - [ ] Vérifier que son IA ouvre le clone ROTWK-EFS, lit AGENTS.md et peut lancer le contrôle de début. Critère de réussite — même version de main après récupération sur les deux postes propres.
 - [ ] Si le second PC utilise la synchronisation du jeu, vérifier sa référence Mithril et sa copie locale de duo.mjs avant tout envoi. Tester sur une copie de travail, jamais sur une partie en cours.
 
 ## Améliorations proposées
 
-- [ ] Rendre configurable le chemin du correctif de langue française dans work/efs-localize.cjs. Comparer les empreintes des fichiers produits avant et après.
+- [x] Rendre configurable le chemin du correctif de langue française dans work/efs-localize.cjs. Comparer les empreintes des fichiers produits avant et après.
 - [ ] Ajouter un test de reconstruction du menu Mithril dans un dossier temporaire. Vérifier une reconstruction valide et le refus d’un fichier de référence incorrect.
 
 ## Réalisé

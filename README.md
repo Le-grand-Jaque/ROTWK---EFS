@@ -1,5 +1,9 @@
 # Echoes of the First Song
 
+**[Tu rejoins l’équipe ? Commence par le tutoriel des développeurs](Tuto-developpeurs-EFS.md)**
+
+De l’installation de GitHub Desktop à ta première demande de relecture, avec un guide de dépannage.
+
 ![Menu EFS](visuels/EFS-Menu-V7.png)
 
 ## Reprendre avec une IA

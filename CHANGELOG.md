@@ -4,6 +4,8 @@ Entrées les plus récentes en premier. Inscrire les résultats vérifiés et le
 
 ## 2027-01-02
 
+- **Accueil des développeurs** — Ajout du [tutoriel](Tuto-developpeurs-EFS.md) en tête du README. Liens vers les fichiers du dépôt vérifiés.
+
 - **Travail à deux** — Ajout des consignes IA, du suivi partagé et des contrôles de session. Le script vérifie Git et la syntaxe JavaScript. Les tests fonctionnels du jeu restent distincts.
 - **Menu Mithril et français** — [dae9435](https://github.com/Le-grand-Jaque/ROTWK-EFS/commit/dae9435). Reconstruction du menu et du fichier français comparée aux fichiers installés sur le poste de développement. Les empreintes correspondaient. La traduction générée reste locale. La référence du correctif de menu a changé.
 

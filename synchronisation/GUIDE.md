@@ -10,14 +10,14 @@ Cloner le dépôt par HTTPS. Faire Fetch origin puis Pull avant de travailler. M
 
 Prérequis : Git authentifié, identité Git configurée, Node.js 22.14 ou plus récent, installation locale compatible et huit fichiers déjà présents. Faire une sauvegarde indépendante. Le script peut publier sur le dépôt public et installer les changements distants. Le relire et conserver la copie locale hors du dépôt. Un seul processus par installation.
 
-1. Partir de la révision 3f005ba et de son installation correspondante. Préparer un dossier de synchronisation hors du jeu et du clone. Y copier duo.mjs et GUIDE.md. Placer dans ce dossier le menu reconstruit avec la révision e949744 sous le nom reference.big. Ne pas y mettre le menu modifié.
+1. Partir de la révision origin/main et de son installation correspondante, avant de commencer les modifications. Préparer un dossier de synchronisation hors du jeu et du clone. Y copier duo.mjs et GUIDE.md. Placer dans ce dossier le menu reconstruit avec node work/silver4.cjs sous le nom reference.big. Ne pas y mettre le menu modifié.
 2. Ouvrir PowerShell dans ce dossier vide de tout état précédent. Adapter les deux chemins. La racine du jeu contient mod, visuels et EotFS-V4.ico. Les images du jeu de base sont exclues par empreinte. Examiner les huit fichiers avant tout premier envoi.
 
 ~~~powershell
 $jeu = 'D:\EFS'
 $repo = 'D:\GitHub\ROTWK-EFS'
 if (Test-Path tree) { throw 'Configuration existante' }
-git -C $repo rev-parse 3f005ba:live | Set-Content tree -Encoding ascii -NoNewline
+git -C $repo rev-parse origin/main:live | Set-Content tree -Encoding ascii -NoNewline
 New-Item installed -ItemType File
 New-Item excluded -ItemType File
 Get-ChildItem "$jeu\mod" -File -Recurse | Where-Object { $_.Extension -match '^\.(png|jpe?g|ico|bup)$' -and $_.Name -ne 'englishsplash.jpg' } | Get-FileHash | ForEach-Object { $_.Hash.ToLowerInvariant() } | Add-Content excluded -Encoding ascii
@@ -35,3 +35,4 @@ En cas de conflit, ouvrir CONFLITS.json. Les champs local, github et base pointe
 ## Restaurer
 
 Suspendre la tâche et fermer le jeu. Dans sauvegardes, ouvrir le manifeste JSON daté précédant le changement. Il associe chaque chemin à sa copie nommée par empreinte SHA-256. Copier le fichier correspondant à son emplacement d’origine après avoir mis de côté la version courante. Vérifier avant de réactiver la tâche, car la restauration pourra être publiée. Les copies identiques sont mutualisées. Aucun effacement automatique des sauvegardes. Contrôler périodiquement l’espace disponible.
+

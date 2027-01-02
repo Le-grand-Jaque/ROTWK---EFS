@@ -2,6 +2,16 @@
 
 ![Menu EFS](visuels/EFS-Menu-V7.png)
 
+## Reprendre avec une IA
+
+Ouvrir ce dépôt à sa racine dans l’assistant. Les outils compatibles lisent [AGENTS.md](AGENTS.md). Sinon, donner cette consigne au début de la conversation.
+
+> Lis AGENTS.md et applique le protocole de début et de fin à cette tâche.
+
+Le contrôle de début se lance avec **node outils/session.mjs debut**. Le contrôle de fin se lance après publication avec **node outils/session.mjs fin**. Il vérifie le commit distant. Fermer une conversation ne déclenche aucune commande.
+
+[Prochaines tâches](TODO.md) · [Journal](CHANGELOG.md) · [Feuille de route](ROADMAP.md) · [Architecture](ARCHITECTURE.md)
+
 ## Travailler à deux
 
 - **Dans le jeu sur le PC configuré** — enregistrer normalement. Toutes les trois minutes, la tâche vérifie les cinq visuels EFS, l’icône, l’écran de démarrage et le menu. Le dossier [live](live) reçoit les changements. Le menu y est stocké sous forme de correctif.
